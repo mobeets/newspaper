@@ -92,7 +92,7 @@ def get_headlines(soup, max_count=MAX_PERFORMERS):
 
 def _format_player(player):
     label = player['name'] + (f" ({player['team']})" if player['team'] else '')
-    return (r'\textbf{' + unicode_to_latex(label) + '}: '
+    return (r'' + unicode_to_latex(label) + ': '
             + ', '.join(unicode_to_latex(str(player[key])) + ' ' + unit
                         for key, unit in [('pts', 'PTS'), ('trb', 'REB'),
                                           ('ast', 'AST')]))
@@ -101,7 +101,7 @@ def _format_player(player):
 def render_headlines(headlines):
     if not headlines:
         return ''
-    return (r"\textbf{Yesterday's Top Performers (NBA)}" + '\n'
+    return (r"\textbf{Yesterday's Top Performers (NBA):}\vspace{-\topsep}" + '\n'
             + '\\begin{enumerate}\n'
             + '\n'.join('\\item ' + line for line in headlines)
             + '\n\\end{enumerate}\n')

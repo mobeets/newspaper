@@ -20,13 +20,14 @@ SUNDAY_PRINT_CMD = 'lp -o landscape -o page-ranges=1-2'
 
 LATEX_PATH = '/Library/TeX/texbin/'
 
-def get_paths():
+def get_paths(test=False, weekday=-1):
 	today = datetime.now()
 	issue_number = (today-datetime(2026,11,7)).days
-	dirname = today.strftime('%Y%m%d')
+	dirname = today.strftime('%Y%m%d') if not test else 'test'
 	renderdir = os.path.join(RENDERED_DIR, dirname)
-	
-	if today.weekday() == 6:
+	weekday = today.weekday() if weekday == -1 else weekday
+
+	if weekday == 6:
 		template_name = SUNDAY_TEMPLATE
 		print_cmd = SUNDAY_PRINT_CMD
 	else:
@@ -66,9 +67,9 @@ def send_to_printer(paths):
 	pdfpath = paths['texpath'].replace('.tex', '.pdf')
 	subprocess.check_call(print_cmd.split() + [pdfpath])
 
-def main(cached=True, do_print=False):
+def main(cached=True, do_print=False, test=False, weekday=-1):
 	# get paths we will use for today's paper
-	paths = get_paths()
+	paths = get_paths(test=test, weekday=weekday)
 
 	# copy template directory to our new directory
 	print("Creating new folder...")
@@ -95,5 +96,7 @@ if __name__ == '__main__':
 	parser = argparse.ArgumentParser()
 	parser.add_argument('--refresh', action='store_true')
 	parser.add_argument('--print', action='store_true')
+	parser.add_argument('--weekday', type=int, default=-1)
+	parser.add_argument('--test', action='store_true')
 	args = parser.parse_args()
-	main(cached=not args.refresh, do_print=args.print)
+	main(cached=not args.refresh, do_print=args.print, test=args.test, weekday=args.weekday)
