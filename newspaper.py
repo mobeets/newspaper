@@ -22,7 +22,7 @@ LATEX_PATH = '/Library/TeX/texbin/'
 
 def get_paths():
 	today = datetime.now()
-	issue_number = (today-datetime(2024,1,23)).days
+	issue_number = (today-datetime(2026,11,7)).days
 	dirname = today.strftime('%Y%m%d')
 	renderdir = os.path.join(RENDERED_DIR, dirname)
 	
