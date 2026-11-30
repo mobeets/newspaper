@@ -20,7 +20,6 @@ from base import CACHE_DIR
 BASE_URL = 'https://www.apicountries.com/countries'
 CACHE_PATH = pathlib.Path(CACHE_DIR) / 'country-of-day.json'
 
-
 def fact_options(country):
     facts = []
     population = country.get('population')
@@ -45,8 +44,10 @@ def fact_options(country):
     if currencies:
         label = 'Currency' if len(currencies) == 1 else 'Currencies'
         facts.append(label + ': ' + ', '.join(currencies) + '.')
+    capital = country.get('capital')
+    if type(capital) is str and capital:
+        facts.append(f'Capital: {capital}.')
     return facts
-
 
 def _valid_country(country):
     return (isinstance(country, dict) and isinstance(country.get('name'), str)

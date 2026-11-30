@@ -16,9 +16,8 @@ from base import CACHE_DIR
 
 BASE_URL = 'https://www.basketball-reference.com/'
 BASE_URLS = {'sports': BASE_URL}
-MAX_PERFORMERS = 5
+MAX_PERFORMERS = 4
 MAX_HEADLINES = MAX_PERFORMERS
-
 
 def _text(tag):
     return ' '.join(tag.get_text(' ', strip=True).split())
@@ -96,7 +95,7 @@ def _format_player(player):
     return (r'\textbf{' + unicode_to_latex(label) + '}: '
             + ', '.join(unicode_to_latex(str(player[key])) + ' ' + unit
                         for key, unit in [('pts', 'PTS'), ('trb', 'REB'),
-                                          ('ast', 'AST'), ('gmsc', 'GmSc')]))
+                                          ('ast', 'AST')]))
 
 
 def render_headlines(headlines):

@@ -6,12 +6,12 @@ from datetime import datetime, timedelta
 from pylatexenc.latexencode import unicode_to_latex
 from base import Scraper, CACHE_DIR
 
-MAX_SCORES = 3
+MAX_SCORES = 4
 BASE_URLS = {
 	'NBA': 'https://www.basketball-reference.com/',
 	'NHL': 'https://www.hockey-reference.com/'
 	}
-TEAM_PREFS = ['Houston', 'Dallas', 'Boston', 'Pittsburgh']
+TEAM_PREFS = ['Houston', 'Dallas', 'Boston', 'Pittsburgh', 'Los Angeles', 'San Antonio']
 
 class BoxScores(Scraper):
 	def get_score(self, team, prefix=''):

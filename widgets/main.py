@@ -85,6 +85,8 @@ def run_widgets(paths=DEFAULT_PATHS, cached=True, debug=False):
 	# sudoku: writes. tex
 	try:
 		modes = list(sudoku_generator.difficulties.keys())
+		modes = ['simple', 'easy', 'easy', 'medium', 'medium', 'tough', 'hard']
+		# simple, easy, medium, tough, hard, difficult, extreme
 		mode = modes[datetime.now().weekday() % len(modes)]
 		sudoku_generator.main(mode=mode, outdir=paths['datadir'])
 	except Exception as error:
