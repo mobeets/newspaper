@@ -9,7 +9,7 @@
 \usepackage{booktabs}
 \usepackage{enumitem}
 \setlist{noitemsep}
-\setlist[enumerate]{label=$\circ$, leftmargin=0cm}
+\setlist[enumerate]{label=$\circ$, leftmargin=1em}
 \setlength\heavyrulewidth{0ex} % sports scores table
 
 \date{\today}
@@ -28,8 +28,6 @@
 \usepackage{picinpar}
 \usepackage{ifthen}
 
-\setlength\textwidth{9.5in}		% article default = 418pt
-\setlength\textheight{7.0in}		% article default = 296pt
 \setlength{\tabcolsep}{0.15em} % for horiz spacing in tables
 
 %%%%%%%%%  Front matter   %%%%%%%%%%
@@ -37,7 +35,6 @@
 \maketitle
 
 \begin{multicols}{3}
-
 \headline{Weather}
 \vspace{-0.3cm}\includegraphics[width=\linewidth]{images/weather.png}
 
@@ -50,24 +47,28 @@
 
 \headline{Sports}
 \vspace{-0.3cm}
-\input{data/sports-news.tex}
 \begin{center}
 	\input{data/scores-NBA.tex}
 \end{center}
+\input{data/sports-news.tex}
 
-\begin{minipage}{0.1\linewidth}
-	\includegraphics[width=\linewidth]{images/rockets-logo.png}
-\end{minipage}
-\begin{minipage}{0.9\linewidth}
-	\input{data/teams-HoustonRockets.tex}
+\begin{minipage}{\linewidth}
+	\begin{minipage}{0.1\linewidth}
+		\includegraphics[width=\linewidth]{images/rockets-logo.png}
+	\end{minipage}
+	\begin{minipage}{0.9\linewidth}
+		\input{data/teams-HoustonRockets.tex}
+	\end{minipage}
+
+	\begin{minipage}{0.1\linewidth}
+		\includegraphics[width=\linewidth]{images/mavs-logo.png}
+	\end{minipage}
+	\begin{minipage}{0.9\linewidth}
+		\input{data/teams-DallasMavericks.tex}
+	\end{minipage}
 \end{minipage}
 
-\begin{minipage}{0.1\linewidth}
-	\includegraphics[width=\linewidth]{images/mavs-logo.png}
-\end{minipage}
-\begin{minipage}{0.9\linewidth}
-	\input{data/teams-DallasMavericks.tex}
-\end{minipage}
+\input{data/sports-leaders.tex}
 
 \begin{center}
 	\input{data/standings-NBA.tex}

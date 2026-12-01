@@ -36,14 +36,11 @@
 \DeclareFontShape{LYG}{bigygoth}{m}{n}{<->s*[2.5]ygoth}{}
 
 %%%%%%%%%%% Define Text Dimensions  %%%%%%%
-
-\setlength\topmargin{-60pt} 		% article default = -58pt
-\setlength\headheight{0pt}  		% article default = 12pt
-\setlength\headsep{24pt}		% article default = 25pt
-\setlength\marginparwidth{-20pt}	% article default = 121pt
-\setlength\textwidth{7.0in}		% article default = 418pt
-\setlength\textheight{10.0in}		% article default = 296pt
-\setlength\oddsidemargin{-20pt}
+\RequirePackage[
+    letterpaper,
+    landscape,
+    margin=0.3in
+]{geometry}
 
 %%%% counters for volume and number %%%%
 
@@ -75,7 +72,7 @@
 %%%%%%%%%%% Redefine \maketitle     %%%%%%%
 
 \renewcommand{\maketitle}{\thispagestyle{empty}
-\vspace*{-40pt}
+\vspace*{0pt} % \vspace*{-40pt}
 \begin{center}
 {\setlength\fboxsep{2mm}\raisebox{12pt}{\framebox[1.2\width]{\parbox[c]{1.15in}{\begin{center}\footnotesize \@paperslogan\end{center}}}}}\hfill%
 {\textgoth{\huge\usefont{LYG}{bigygoth}{m}{n} \@papername}}\hfill%	

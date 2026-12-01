@@ -14,7 +14,7 @@ sys.path.append(os.path.join(CUR_DIR, 'scrapers'))
 from maze import maze_generator
 from sudoku import sudoku_generator, sudoku_mini
 from numberlink import numberlink_generator
-from scrapers import sports_scores, sports_standings, sports_teaminfo, sports_headlines, weather, comics, pokemon, movies, music, sudoku, dadjoke, dyk, country
+from scrapers import sports_scores, sports_standings, sports_teaminfo, sports_headlines, sports_leaders, weather, comics, pokemon, movies, music, sudoku, dadjoke, dyk, country
 
 IMG_DIR = os.path.join(CUR_DIR, '..', 'tex', 'images')
 DATA_DIR = os.path.join(CUR_DIR, '..', 'tex', 'data')
@@ -57,6 +57,12 @@ def run_widgets(paths=DEFAULT_PATHS, cached=True, debug=False):
 	# sports headlines from AP News (writes .tex)
 	try:
 		sports_headlines.main(outdir=paths['datadir'], cached=cached)
+	except Exception as error:
+		pass_or_raise(error, debug)
+
+	## SPORTS LEADERS: writes sports_leaders.tex
+	try:
+		sports_leaders.main(outdir=paths['datadir'], cached=cached)
 	except Exception as error:
 		pass_or_raise(error, debug)
 
