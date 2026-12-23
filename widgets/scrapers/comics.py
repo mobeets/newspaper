@@ -22,20 +22,27 @@ CALVIN_FIRST = date(1985, 11, 18)
 CALVIN_LAST = date(1995, 12, 31)
 CALVIN_EPOCH = date(2024, 1, 27)
 
-
 def _today():
     return datetime.today().date()
 
-
 def calvin_date_for_day(day=None):
-    """A repeatable daily choice; visit every archive date before repeating."""
+    """A repeatable daily choice matching the weekday, without premature repeats."""
     day = _today() if day is None else day
-    count = (CALVIN_LAST - CALVIN_FIRST).days + 1
-    indices = list(range(count))
-    random.Random(666).shuffle(indices)
-    index = indices[(day - CALVIN_EPOCH).days % count]
-    return CALVIN_FIRST + timedelta(days=index)
 
+    # Find the first matching weekday in the archive
+    offset = (day.weekday() - CALVIN_FIRST.weekday()) % 7
+    first = CALVIN_FIRST + timedelta(days=offset)
+
+    # Shuffle all archive dates matching this weekday
+    count = (CALVIN_LAST - first).days // 7 + 1
+    indices = list(range(count))
+    random.Random(666 + day.weekday()).shuffle(indices)
+
+    # Advance one position per week
+    week_index = (day - CALVIN_EPOCH).days // 7
+    index = indices[week_index % count]
+
+    return first + timedelta(weeks=index)
 
 def _png(binary):
     """Decode actual image data and convert the first frame to PNG."""

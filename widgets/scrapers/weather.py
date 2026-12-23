@@ -7,7 +7,7 @@ from datetime import datetime, timedelta
 from base import Scraper, CACHE_DIR
 
 import matplotlib as mpl
-mpl.rcParams['font.size'] = 14
+mpl.rcParams['font.size'] = 12
 mpl.rcParams['figure.figsize'] = [3.0, 3.0]
 mpl.rcParams['figure.dpi'] = 300
 plt.rcParams['font.family'] = 'Helvetica'
@@ -17,11 +17,11 @@ mpl.rcParams['axes.spines.top'] = False
 CACHE_PATH = os.path.join(CACHE_DIR, 'weather.json')
 BASE_URL = 'https://api.weather.gov/points/{lat},{lon}'
 COORDINATES = {
-	'Houston': [29.7604, -95.3698],
-	'Dallas': [32.9884109, -96.844696],
-	'Austin': [30.2672, -97.7431],
-	'Somerville': [42.39, -71.0868],
-	'Pittsburgh': [40.4406, -79.9959],
+	'HOU': [29.7604, -95.3698],
+	'DFW': [32.9884109, -96.844696],
+	'ATX': [30.2672, -97.7431],
+	'BOS': [42.39, -71.0868],
+	'PIT': [40.4406, -79.9959],
 	}
 
 def plot_time_series(rows, outfile=None, fig=None, yticks=None):
@@ -36,7 +36,7 @@ def plot_time_series(rows, outfile=None, fig=None, yticks=None):
 	lnstl = '-'
 	plt.plot(xs[ix], ys1[ix], lnstl, label='temp', color=color)
 	plt.xlabel('hour')
-	plt.ylabel('temp. (F)', color=color)
+	plt.ylabel('temperature (F)', color=color)
 	plt.xticks(ticks=xs[ix][::2].astype(int), rotation=90)
 	if yticks is None:
 		yticks = np.linspace(ys1.min(), ys1.max(), 4).astype(int)
@@ -48,7 +48,7 @@ def plot_time_series(rows, outfile=None, fig=None, yticks=None):
 	color = 'orange'
 	lnstl = '--'
 	ax2.plot(xs[ix], ys2[ix], lnstl, color=color, label='precip')
-	ax2.set_ylabel('precip. (%)', color=color)
+	ax2.set_ylabel('precipitation (%)', color=color)
 	ax2.set_ylim([-2, 102])
 	plt.tight_layout()
 	plt.title("Today's forecast")
@@ -163,7 +163,7 @@ def fetch_weather(cities=None, base_url=BASE_URL, cachepath=CACHE_PATH):
 def plot(weather, city, outfile=None):
 	time_series = get_time_series(weather[city]['forecast'])
 
-	fig = plt.figure(figsize=(6,4))
+	fig = plt.figure(figsize=(6,3))
 	plt.subplot(1,2,1)
 	plot_stats(weather, fig=fig)
 	yticks = plt.gca().get_yticks()
@@ -174,7 +174,7 @@ def plot(weather, city, outfile=None):
 		plt.savefig(outfile)
 	plt.close()
 
-def main(city='Houston', outdir=CACHE_DIR, cached=True):
+def main(city='HOU', outdir=CACHE_DIR, cached=True):
 	weather = load_cached_weather() if (cached and is_cached()) else fetch_weather()
 	outfile = os.path.join(outdir, 'weather.png')
 	plot(weather, city, outfile)
