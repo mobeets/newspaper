@@ -1,0 +1,109 @@
+el equipaje | luggage
+la maleta | suitcase
+la mochila | backpack
+el vuelo | flight
+el pasaporte | passport
+la aduana | customs
+el asiento | seat
+el pasillo | aisle
+la ventanilla | vehicle window
+la escala | stopover
+
+el andén | platform
+el boleto | ticket
+la parada | stop
+el horario | schedule
+el retraso | delay
+la salida | exit or departure
+la llegada | arrival
+el transbordo | transfer
+la tarifa | fare
+el trayecto | journey
+
+la esquina | corner
+la cuadra | city block
+la acera | sidewalk
+el semáforo | traffic light
+el cruce | intersection
+el puente | bridge
+la carretera | highway
+el mapa | map
+el barrio | neighborhood
+el atajo | shortcut
+
+la reserva | reservation
+la llave | key
+la habitación | room
+la almohada | pillow
+la manta | blanket
+la toalla | towel
+la ducha | shower
+el ascensor | elevator
+el enchufe | power outlet
+la contraseña | password
+
+el desayuno | breakfast
+el almuerzo | lunch
+la cena | dinner
+la cuenta | restaurant bill
+la propina | tip
+la cuchara | spoon
+el tenedor | fork
+el cuchillo | knife
+la servilleta | napkin
+el vaso | drinking glass
+
+la carne | meat
+el pescado | fish
+los mariscos | seafood
+el pollo | chicken
+el queso | cheese
+el huevo | egg
+la leche | milk
+las verduras | vegetables
+el hielo | ice
+el postre | dessert
+
+el efectivo | cash
+la moneda | coin
+el billete | banknote
+el cambio | change
+el recibo | receipt
+la tarjeta | card
+la tienda | shop
+la talla | clothing size
+el descuento | discount
+la fila | line or queue
+
+la entrada | entrance or admission ticket
+el museo | museum
+el mercado | market
+la playa | beach
+el sendero | trail
+la cascada | waterfall
+el mirador | scenic viewpoint
+la excursión | outing
+el recorrido | route or tour
+el atardecer | sunset
+
+la farmacia | pharmacy
+la receta | prescription
+la fiebre | fever
+el dolor | pain
+la alergia | allergy
+la ayuda | help
+la emergencia | emergency
+el seguro | insurance
+la cartera | wallet
+el cargador | charger
+
+reservar | to book
+alquilar | to rent
+pagar | to pay
+buscar | to look for
+encontrar | to find
+volver | to return
+esperar | to wait
+cruzar | to cross
+doblar | to turn
+bajar | to get off or go down
